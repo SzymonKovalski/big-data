@@ -1,0 +1,2 @@
+warsaw-data-api
+kafka-python

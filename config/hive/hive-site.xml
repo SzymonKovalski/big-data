@@ -1,0 +1,96 @@
+<configuration>
+  <property>
+    <name>javax.jdo.option.ConnectionURL</name>
+    <value>jdbc:postgresql://postgres:5432/hive_metastore</value>
+    <description>JDBC connect string for a JDBC metastore</description>
+  </property>
+
+  <property>
+    <name>javax.jdo.option.ConnectionDriverName</name>
+    <value>org.postgresql.Driver</value>
+    <description>Driver class name for a JDBC metastore</description>
+  </property>
+
+  <property>
+    <name>javax.jdo.option.ConnectionUserName</name>
+    <value>hive</value>
+    <description>Username to use against metastore database</description>
+  </property>
+
+  <property>
+    <name>javax.jdo.option.ConnectionPassword</name>
+    <value>hive</value>
+    <description>Password to use against metastore database</description>
+  </property>
+
+  <property>
+    <name>datanucleus.schema.autoCreateSchema</name>
+    <value>false</value>
+    <description>
+      Set to false to prevent DataNucleus from automatically creating
+      schema tables. You should use Hive's schematool to initialize the schema.
+    </description>
+  </property>
+
+  <property>
+    <name>datanucleus.fixedDatastore</name>
+    <value>true</value>
+    <description>
+      Set to true to prevent DataNucleus from performing schema validation.
+      Important for production to avoid issues with schema migrations.
+    </description>
+  </property>
+
+  <property>
+    <name>hive.metastore.uris</name>
+    <value>thrift://hive:9083</value>
+    <description>
+      Thrift URI for the Metastore. This is the address where
+      HiveServer2 and Spark will connect to the Metastore service.
+      'hive-metastore-service' should be the hostname/service name of your
+      Hive Metastore service container.
+    </description>
+  </property>
+
+  <property>
+    <name>hive.metastore.warehouse.dir</name>
+    <value>hdfs://namenode:9000/user/hive/warehouse</value>
+    <description>
+      Location of default database for the warehouse.
+      Ensure this directory exists and has correct permissions in HDFS.
+    </description>
+  </property>
+
+  <property>
+    <name>hive.server2.thrift.port</name>
+    <value>10000</value>
+  </property>
+
+  <property>
+    <name>hive.server2.thrift.bind.host</name>
+    <value>0.0.0.0</value>
+  </property>
+
+  <property>
+    <name>fs.defaultFS</name>
+    <value>hdfs://namenode:9000</value>
+  </property>
+
+  <property>
+    <name>hive.server2.enable.doAs</name>
+    <value>FALSE</value>
+    <description>
+      Setting this property to true will have HiveServer2 execute
+      Hive operations as the user making the calls to it.
+    </description>
+  </property>
+
+  <property>
+    <name>hive.metastore.try.direct.sql</name>
+    <value>false</value>
+    <description>
+        Disables direct SQL queries from Metastore,
+        can help with certain schema versions or driver issues.
+    </description>
+  </property>
+</configuration>
